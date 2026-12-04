@@ -32,6 +32,8 @@ Copyright (C) 2011-2026 Natalia Portillo
 #define OS_ARCH "axp"
 #elif defined(__aarch64__) || defined(_M_ARM64)
 #define OS_ARCH "aarch64"
+#elif defined(__arm__) && defined(__APCS_26__)
+#define OS_ARCH "arm26"
 #elif defined(__arm__) || defined(_M_ARM)
 #define OS_ARCH "arm"
 #elif defined(__CC65__)
@@ -146,6 +148,8 @@ Copyright (C) 2011-2026 Natalia Portillo
 #define OS_NAME "Plan 9"
 #elif defined(__QNX__) || defined(__QNXNTO__)
 #define OS_NAME "QNX"
+#elif defined(__riscos) || defined(__riscos__)
+#define OS_NAME "RISC OS"
 #elif defined(_UNIXWARE7)
 #define OS_NAME "UnixWare"
 #elif defined(_SCO_DS)

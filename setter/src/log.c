@@ -38,6 +38,13 @@ Copyright (C) 2011-2026 Natalia Portillo
 #include "log.h"
 #include "main.h"
 
+/* On RISC OS '.' is the directory separator */
+#if defined(__riscos) || defined(__riscos__)
+#define LOG_FILENAME "fssetlog"
+#else
+#define LOG_FILENAME "fssetter.log"
+#endif
+
 /* Thanks XENIX */
 #if !defined(__STDC__) && !defined(COHERENT)
 typedef long time_t;
@@ -55,14 +62,19 @@ int log_open(quiet)
 int quiet;
 #endif
 {
-    time_t curtime;
+    time_t     curtime;
+    struct tm* tm_time;
 
     log_opened = 0;
     log_quiet  = 0;
 
     curtime = time(NULL);
+    tm_time = gmtime(&curtime);
 
-    log_file = fopen("fssetter.log", "a+");
+    /* Some C libraries (e.g. Acorn's) do not know UTC and return NULL */
+    if(tm_time == NULL) tm_time = localtime(&curtime);
+
+    log_file = fopen(LOG_FILENAME, "a+");
 
     if(log_file == NULL)
     {
@@ -73,7 +85,7 @@ int quiet;
     fprintf(log_file, "Aaru Filesystem Tester (Setter) %s\n", AARU_FSTESTER_VERSION);
     fprintf(log_file, "%s\n", AARU_COPYRIGHT);
     fprintf(log_file, "==============================================\n");
-    fprintf(log_file, "Log started on %s\n\n", asctime(gmtime(&curtime)));
+    fprintf(log_file, "Log started on %s\n\n", asctime(tm_time));
     fflush(log_file);
 
     log_opened = 1;
@@ -137,13 +149,18 @@ va_dcl {
 
 void log_close()
 {
-    time_t curtime;
+    time_t     curtime;
+    struct tm* tm_time;
     if(!log_opened) return;
 
     curtime = time(NULL);
+    tm_time = gmtime(&curtime);
+
+    /* Some C libraries (e.g. Acorn's) do not know UTC and return NULL */
+    if(tm_time == NULL) tm_time = localtime(&curtime);
 
     fprintf(log_file, "==============================================\n");
-    fprintf(log_file, "Log finished on %s\n", asctime(gmtime(&curtime)));
+    fprintf(log_file, "Log finished on %s\n", asctime(tm_time));
     fprintf(log_file, "==============================================\n\n");
 
     fclose(log_file);
