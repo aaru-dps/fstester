@@ -23,9 +23,12 @@ Copyright (C) 2011-2026 Natalia Portillo
 *****************************************************************************/
 
 #include "../include/defs.h"
+#include "../log.h"
 #include "netware.h"
 
 void Links(const char* path)
 {
-    // TODO: Implement
+    /* The NetWare file system has neither hard nor symbolic links */
+    (void)path;
+    log_write("Links are not supported by NetWare.\n");
 }
