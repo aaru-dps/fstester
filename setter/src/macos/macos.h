@@ -52,9 +52,14 @@ enum
     rtVersion = FOUR_CHAR_CODE('vers')
 };
 
-#if __MWERKS__ <= 0x2100
+#if defined(__MWERKS__) && __MWERKS__ > 0x2100
+#include <MacTypes.h>
+#endif
 
-// There's no MacTypes.h in old CodeWarrior
+/* CodeWarrior's Universal Interfaces do not define the C99 fixed width types (and old versions have no
+ * MacTypes.h at all), so define them unless a stdint.h was already included */
+#if defined(__MWERKS__) && !defined(_STDINT_H) && !defined(_STDINT_H_) && !defined(_MSL_STDINT_H) &&             \
+    !defined(__STDINT__)
 typedef signed char        int8_t;
 typedef unsigned char      uint8_t;
 typedef short              int16_t;
@@ -63,6 +68,9 @@ typedef long               int32_t;
 typedef unsigned long      uint32_t;
 typedef long long          int64_t;
 typedef unsigned long long uint64_t;
+#endif
+
+#if __MWERKS__ <= 0x2100
 
 #define kHasNoINITs (0x0080) /* Files only (Extensions/Control Panels only) */
 
@@ -73,7 +81,7 @@ int snprintf(char* str, size_t size, const char* format, ...);
 
 #define PBXGetVolInfo(pb, async) ((async) ? PBXGetVolInfoAsync(pb) : PBXGetVolInfoSync(pb))
 
-#else
+#elif !defined(__MWERKS__)
 #include <MacTypes.h>
 #endif
 
