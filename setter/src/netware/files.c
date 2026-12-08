@@ -23,9 +23,30 @@ Copyright (C) 2011-2026 Natalia Portillo
 *****************************************************************************/
 
 #include "../include/defs.h"
+#include "../log.h"
 #include "netware.h"
 
 void MillionFiles(const char* path)
 {
-    // TODO: Implement
+    char          filename[9];
+    unsigned long pos;
+    int           handle;
+
+    if(NwEnterWorkingDirectory(path, "MILLION")) return;
+
+    log_write("Creating lots of files.\n");
+
+    for(pos = 0; pos < 1000; pos++)
+    {
+        memset(filename, 0, sizeof(filename));
+        sprintf(filename, "%08lu", pos);
+
+        handle = open(filename, NW_CREATE_FLAGS, NW_CREATE_MODE);
+
+        if(handle < 0) break;
+
+        close(handle);
+    }
+
+    log_write("\tCreated %lu files\n", pos);
 }
