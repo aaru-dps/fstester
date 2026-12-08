@@ -23,9 +23,30 @@ Copyright (C) 2011-2026 Natalia Portillo
 *****************************************************************************/
 
 #include "../include/defs.h"
+#include "../log.h"
 #include "netware.h"
 
 void DeleteFiles(const char* path)
 {
-    // TODO: Implement
+    char filename[9];
+    int  pos;
+    int  handle;
+
+    if(NwEnterWorkingDirectory(path, "DELETED")) return;
+
+    /* Deleted files are kept as salvageable by NetWare until purged */
+    log_write("Creating and deleting files.\n");
+
+    for(pos = 0; pos < 64; pos++)
+    {
+        memset(filename, 0, sizeof(filename));
+        sprintf(filename, "%X", pos);
+
+        handle = open(filename, NW_CREATE_FLAGS, NW_CREATE_MODE);
+
+        if(handle < 0) break;
+
+        close(handle);
+        unlink(filename);
+    }
 }
