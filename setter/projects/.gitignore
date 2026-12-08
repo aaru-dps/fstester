@@ -1,0 +1,46 @@
+# Build output folders of the IDEs
+build
+Release
+Debug
+debug
+windebug
+x64
+ARM
+ARM64
+Backup
+pkg
+xcuserdata
+.vs
+
+# Built binaries, the released ones are in binaries/
+*.exe
+*.nlm
+*.app
+*.hqx
+*.ldf
+
+# IDE state and build by-products
+*.xMAP
+*.ilc
+*.ild
+*.ilf
+*.ils
+*.tds
+*.csm
+*.dsw
+*.mbt
+*.mrt
+*.r$p
+*.~de
+*.bak
+*.plg
+*.opt
+*.htm
+*.manifest
+*.vcp
+*.mdp
+*.mode1
+*.xcuserstate
+
+# CodeWarrior symbol files
+*.SYM

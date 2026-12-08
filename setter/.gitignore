@@ -1,1 +1,48 @@
+# CMake build folders
 cmake-build-*
+build
+
+# IDE state
+.vs
+.cache
+.DS_Store
+
+# Compiler and linker output, from any toolchain
+*.o
+*.ob
+*.obj
+*.err
+*.sbr
+*.bsc
+*.idx
+*.pdb
+*.idb
+*.ilk
+*.ipch
+*.iobj
+*.ipdb
+*.pch
+*.lib
+*.res
+*.map
+*.sym
+*.mk1
+*.lk1
+*.log
+*.ncb
+*.suo
+*.user
+*.tlog
+*.sarif
+*.lastbuildstate
+*.lastcodeanalysissucceeded
+*.recipe
+*.hmap
+*.pbxbtree
+*.pbxsymbols
+*.pbxuser
+*.sea
+
+# Files with names truncated by extracting an old format tar
+*0000644
+*0000755
