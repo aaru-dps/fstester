@@ -26,6 +26,8 @@ Copyright (C) 2011-2026 Natalia Portillo
 #include "../log.h"
 #include "netware.h"
 
+#define MAX_DEPTH 100
+
 void DirectoryDepth(const char* path)
 {
     char filename[9];
@@ -36,7 +38,7 @@ void DirectoryDepth(const char* path)
 
     log_write("Creating deepest directory tree.\n");
 
-    while(!rc)
+    while(!rc && pos < MAX_DEPTH)
     {
         memset(filename, 0, sizeof(filename));
         sprintf(filename, "%08d", pos);
