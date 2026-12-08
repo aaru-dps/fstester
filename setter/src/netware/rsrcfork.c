@@ -57,7 +57,8 @@ static void nw_create_resource_fork(const nw_rsrc_tests_t* test)
 
         if(!wRc && !cRc)
         {
-            handle = FEsopen(test->filename, O_RDWR | O_CREAT | O_BINARY, SH_DENYNO, NW_CREATE_MODE, 0,
+            /* The file already exists, and O_CREAT makes FEsopen fail with EEXIST even for an empty stream */
+            handle = FEsopen(test->filename, O_RDWR | O_BINARY, SH_DENYNO, NW_CREATE_MODE, 0,
                              MACResourceForkDataStream);
 
             if(handle < 0)
