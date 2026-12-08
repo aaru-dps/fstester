@@ -23,9 +23,30 @@ Copyright (C) 2011-2026 Natalia Portillo
 *****************************************************************************/
 
 #include "../include/defs.h"
+#include "../log.h"
 #include "netware.h"
 
 void DirectoryDepth(const char* path)
 {
-    // TODO: Implement
+    char filename[9];
+    int  pos = 0;
+    int  rc  = 0;
+
+    if(NwEnterWorkingDirectory(path, "DEPTH")) return;
+
+    log_write("Creating deepest directory tree.\n");
+
+    while(!rc)
+    {
+        memset(filename, 0, sizeof(filename));
+        sprintf(filename, "%08d", pos);
+
+        rc = mkdir(filename);
+
+        if(!rc) rc = chdir(filename);
+
+        pos++;
+    }
+
+    log_write("\tCreated %d levels of directory hierarchy\n", pos);
 }
