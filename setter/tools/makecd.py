@@ -154,6 +154,10 @@ def build():
         rel = os.path.relpath(dirpath, os.path.join(REPO, 'binaries'))
         parts = [] if rel == '.' else rel.split(os.sep)
         osname = parts[0] if parts else ''
+        # The Retro68 build does not ask for the target, so it is left out
+        if parts[:2] == ['macos', 'retro68']:
+            dirnames[:] = []
+            continue
         for fn in sorted(filenames):
             if fn in ('.DS_Store',) or fn.startswith('._'):
                 continue

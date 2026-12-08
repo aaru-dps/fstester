@@ -10,7 +10,8 @@ Creates `diskimgs/cdrom.iso` (or the given file) with:
 
 - `binaries/`: every file in `binaries/`, in a folder for each operating system, plus the RISC OS build from
   `projects/make/riscos`. The Mac OS programs are stored as real Mac files: the BinHex and MacBinary files are
-  decoded, and the StuffIt archives are expanded with `unar`.
+  decoded, and the StuffIt archives are expanded with `unar`. The Retro68 build is left out, as it does not ask for
+  the target.
 - `source/`: the source as committed in `HEAD`, uncompressed, without `binaries/` and `diskimgs/`.
 - `diskimgs/`: the floppy disk images.
 - `README.TXT`, from `cdreadme.txt`.
