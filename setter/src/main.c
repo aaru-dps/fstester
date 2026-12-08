@@ -41,6 +41,11 @@ typedef long size_t;
 #include <console.h>
 #endif
 
+#if defined(macintosh)
+/* Target rebuilt from the words the command line was split into */
+static char macTarget[256];
+#endif
+
 #if defined(__STDC__)
 int main(int argc, char** argv)
 #else
@@ -76,9 +81,25 @@ char *argv[];
         }
         else if(target != NULL)
         {
+#if defined(macintosh)
+            /* The command line is split on spaces, but Mac OS volume and folder names often have them,
+             * so the words are joined back into one path */
+            if(target != macTarget)
+            {
+                strncpy(macTarget, target, sizeof(macTarget) - 1);
+                target = macTarget;
+            }
+
+            if(strlen(macTarget) + 1 + strlen(argv[i]) < sizeof(macTarget))
+            {
+                strcat(macTarget, " ");
+                strcat(macTarget, argv[i]);
+            }
+#else
             fprintf(stderr, "Cannot set more than one target.\n");
             fprintf(stderr, "Usage %s [--log] [--quiet] <path>\n", argv[0]);
             return -2;
+#endif
         }
         else
             target = argv[i];
