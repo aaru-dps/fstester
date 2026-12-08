@@ -52,6 +52,19 @@ enum
     rtVersion = FOUR_CHAR_CODE('vers')
 };
 
+/* Converts a C path to the Pascal string the File Manager expects. A path without any colon
+ * gets one appended, so a bare volume name is taken as a volume and not as a file in the
+ * default directory. Needs <string.h>. */
+#define MAC_PATH_TO_STR255(pstr, cpath)                                                                                \
+    do                                                                                                                 \
+    {                                                                                                                  \
+        size_t len_ = strlen(cpath);                                                                                   \
+        if(len_ > 254) len_ = 254;                                                                                     \
+        memcpy((pstr) + 1, (cpath), len_);                                                                             \
+        if(memchr((pstr) + 1, ':', len_) == NULL) (pstr)[++len_] = ':';                                                \
+        (pstr)[0] = (unsigned char)len_;                                                                               \
+    } while(0)
+
 #if defined(__MWERKS__) && __MWERKS__ > 0x2100
 #include <MacTypes.h>
 #endif

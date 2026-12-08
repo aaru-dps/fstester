@@ -96,7 +96,7 @@ void Links(const char* path)
         return;
     }
 
-    snprintf((char*)str255, 255, "%s", path);
+    MAC_PATH_TO_STR255(str255, path);
     hpb.ioNamePtr  = str255;
     hpb.ioVRefNum  = 0;
     hpb.ioVolIndex = -1;

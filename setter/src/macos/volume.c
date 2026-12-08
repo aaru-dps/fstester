@@ -52,7 +52,7 @@ void GetVolumeInfo(const char* path, size_t* clusterSize)
     int          bigVol      = 0;
     *clusterSize             = 0;
 
-    snprintf((char*)str255, 255, "%s", path);
+    MAC_PATH_TO_STR255(str255, path);
 
     rc = Gestalt(gestaltFSAttr, &gestaltResponse);
     if(!rc)
